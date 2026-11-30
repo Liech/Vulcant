@@ -60,11 +60,11 @@ namespace Vulcant::VulcantG
         return std::make_unique<VulcantGGraphicCommand>(*device);
     }
 
-    std::unique_ptr<VulcantGraphicPipeline> VulcantGDevice::createVulcanGraphicPipeline(const std::vector<VulcantShader*>&        shader,
-                                                                                        const std::vector<VulcantImage*>&         color,
-                                                                                        VulcantImage*                             depth,
-                                                                                        VulcantImage*                             stencil,
-                                                                                        const VulcantRasterizationConfig&         rasterConfig)
+    std::unique_ptr<VulcantGraphicPipeline> VulcantGDevice::createVulcanGraphicPipeline(const std::vector<VulcantShader*>& shader,
+                                                                                        const std::vector<VulcantImage*>&  color,
+                                                                                        VulcantImage*                      depth,
+                                                                                        VulcantImage*                      stencil,
+                                                                                        const VulcantRasterizationConfig&  rasterConfig)
     {
         std::vector<VulcantGImage*> gcolor;
         gcolor.reserve(color.size());
@@ -82,6 +82,11 @@ namespace Vulcant::VulcantG
     std::unique_ptr<VulcantShader> VulcantGDevice::createShader(const std::string& shader)
     {
         return std::make_unique<VulcantGShader>(shader, *device);
+    }
+
+    std::unique_ptr<VulcantShader> VulcantGDevice::createSlangShader(const std::string& slang)
+    {
+        return nullptr;
     }
 
     std::unique_ptr<VulcantShader> VulcantGDevice::createShader(const std::vector<uint32_t>& spirv)

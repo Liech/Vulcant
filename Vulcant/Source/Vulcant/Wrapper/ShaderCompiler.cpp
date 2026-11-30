@@ -59,8 +59,9 @@ namespace Vulcant::Wrapper
         targetDesc.profile = globalSession->findProfile("spirv_1_3");
 
         slang::SessionDesc sessionDesc{};
-        sessionDesc.targets     = &targetDesc;
-        sessionDesc.targetCount = 1;
+        sessionDesc.targets                 = &targetDesc;
+        sessionDesc.targetCount             = 1;
+        sessionDesc.defaultMatrixLayoutMode = SLANG_MATRIX_LAYOUT_COLUMN_MAJOR;
 
         Slang::ComPtr<slang::ISession> session;
         if (SLANG_FAILED(globalSession->createSession(sessionDesc, session.writeRef())))

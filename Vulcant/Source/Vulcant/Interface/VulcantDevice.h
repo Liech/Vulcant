@@ -28,6 +28,7 @@ namespace Vulcant
         virtual std::unique_ptr<VulcantBuffer>          createVertexBuffer(size_t numberOfElements, size_t elementSize, bool gpuOnly = false)                                          = 0;
         virtual std::unique_ptr<VulcantBuffer>          createIndirectBuffer(size_t numberOfElements, size_t elementSize, bool gpuOnly = false)                                        = 0;
         virtual std::unique_ptr<VulcantShader>          createShader(const std::string& shader)                                                                                        = 0;
+        virtual std::unique_ptr<VulcantShader>          createSlangShader(const std::string& slang)                                                                                    = 0;
         virtual std::unique_ptr<VulcantShader>          createShader(const std::vector<uint32_t>& spirv)                                                                               = 0;
         virtual std::unique_ptr<VulcantImage>           createImage(uint32_t width, uint32_t height, uint32_t depth = 1, VulcantImageFormat = VulcantImageFormat::R32G32B32A32_SFLOAT) = 0;
         virtual std::unique_ptr<VulcantComputeCommand>  createComputeCommand()                                                                                                         = 0;

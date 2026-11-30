@@ -1,5 +1,6 @@
 ﻿#include "VulcantVDevice.h"
 
+#include "Vulcant/Wrapper/ShaderCompiler.h"
 #include "Vulcant/Wrapper/VulcanBuffer.h"
 #include "Vulcant/Wrapper/VulcanDevice.h"
 #include "Vulcant/Wrapper/VulcanInstance.h"
@@ -70,6 +71,12 @@ namespace Vulcant::VulcantV
         return std::make_unique<VulcantVShader>(shader, *device);
     }
 
+    std::unique_ptr<VulcantShader> VulcantVDevice::createSlangShader(const std::string& slang)
+    {
+        auto spirv = Wrapper::ShaderCompiler::compileSlang(slang);
+        return std::make_unique<VulcantVShader>(spirv, *device);
+    }
+
     std::unique_ptr<VulcantShader> VulcantVDevice::createShader(const std::vector<uint32_t>& spirv)
     {
         return std::make_unique<VulcantVShader>(spirv, *device);
@@ -102,11 +109,11 @@ namespace Vulcant::VulcantV
         return std::make_unique<VulcantVWindow>(*this, resolution, title);
     }
 
-    std::unique_ptr<VulcantGraphicPipeline> VulcantVDevice::createVulcanGraphicPipeline(const std::vector<VulcantShader*>&        shader,
-                                                                                        const std::vector<VulcantImage*>&         color,
-                                                                                        VulcantImage*                             depth,
-                                                                                        VulcantImage*                             stencil,
-                                                                                        const VulcantRasterizationConfig&         rasterConfig)
+    std::unique_ptr<VulcantGraphicPipeline> VulcantVDevice::createVulcanGraphicPipeline(const std::vector<VulcantShader*>& shader,
+                                                                                        const std::vector<VulcantImage*>&  color,
+                                                                                        VulcantImage*                      depth,
+                                                                                        VulcantImage*                      stencil,
+                                                                                        const VulcantRasterizationConfig&  rasterConfig)
     {
         std::vector<Vulcant::Wrapper::VulcanShader*> shaderConverted;
         for (auto* s : shader)
@@ -138,7 +145,7 @@ namespace Vulcant::VulcantV
     std::unique_ptr<VulcantUi> VulcantVDevice::createUi(VulcantWindow& window, VulcantImageFormat format, bool clear)
     {
         auto& vwin = static_cast<VulcantVWindow&>(window);
-        return std::make_unique<VulcantVUi>(*device, *pool, vwin.getWrapper(), format,clear);
+        return std::make_unique<VulcantVUi>(*device, *pool, vwin.getWrapper(), format, clear);
     }
 
     Vulcant::Wrapper::VulcanDevice& VulcantVDevice::__getDevice() const
@@ -164,24 +171,22 @@ TEST_CASE("VulcantVDevice CPU Virtual Graphics Initialization", "[VulcantVDevice
 TEST_CASE("VulcantV Validation Layer Error Catching (Expected To Fail Action)", "[VulcantVValidationLayer]")
 {
     std::string capturedValidationMsg = "";
-    bool validationErrorCaught = false;
+    bool        validationErrorCaught = false;
 
     Vulcant::Wrapper::VulcanInstance::setValidationCallback(
-        [&capturedValidationMsg, &validationErrorCaught](
-            VkDebugUtilsMessageSeverityFlagBitsEXT severity,
-            VkDebugUtilsMessageTypeFlagsEXT type,
-            const VkDebugUtilsMessengerCallbackDataEXT* pCallbackData)
-        {
-            if (pCallbackData && pCallbackData->pMessage) {
-                capturedValidationMsg += pCallbackData->pMessage;
-                capturedValidationMsg += "\n";
-                validationErrorCaught = true;
-            }
-        }
-    );
+      [&capturedValidationMsg, &validationErrorCaught](VkDebugUtilsMessageSeverityFlagBitsEXT severity, VkDebugUtilsMessageTypeFlagsEXT type, const VkDebugUtilsMessengerCallbackDataEXT* pCallbackData)
+      {
+          if (pCallbackData && pCallbackData->pMessage)
+          {
+              capturedValidationMsg += pCallbackData->pMessage;
+              capturedValidationMsg += "\n";
+              validationErrorCaught = true;
+          }
+      });
 
     bool initializedWithDebug = false;
-    try {
+    try
+    {
         Vulcant::VulcantV::VulcantVDevice debugDevice({}, true);
         initializedWithDebug = true;
 
@@ -197,7 +202,9 @@ TEST_CASE("VulcantV Validation Layer Error Catching (Expected To Fail Action)", 
         cmd->endRecord();
 
         cmd->runSync();
-    } catch (const std::exception& e) {
+    }
+    catch (const std::exception& e)
+    {
         // In case validation layer or device throws on error
         capturedValidationMsg += e.what();
     }
@@ -205,10 +212,13 @@ TEST_CASE("VulcantV Validation Layer Error Catching (Expected To Fail Action)", 
     // Reset validation callback
     Vulcant::Wrapper::VulcanInstance::setValidationCallback(nullptr);
 
-    if (initializedWithDebug) {
+    if (initializedWithDebug)
+    {
         INFO("Validation output: " << capturedValidationMsg);
         REQUIRE(validationErrorCaught == true);
-    } else {
+    }
+    else
+    {
         WARN("Validation layer (VK_LAYER_KHRONOS_validation) not installed or supported on this environment, skipping validation assert.");
     }
 }
