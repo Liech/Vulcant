@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include "Vulcant/Interface/VulcantRasterizationConfig.h"
+#include "Vulcant/Interface/Graphic/VulcantRasterizationConfig.h"
 #include <glm/glm.hpp>
 #include <memory>
 #include <vector>

@@ -1,9 +1,9 @@
 ﻿#include "VulcantVUi.h"
-#include "VulcantVGraphicCommand.h"
-#include "VulcantVImage.h"
+#include "Graphic/VulcantVGraphicCommand.h"
+#include "Resource/VulcantVImage.h"
 #include "VulcantVWindow.h"
 #include "Vulcant/Wrapper/Graphic/VulcanGraphicCommand.h"
-#include "Vulcant/Wrapper/VulcanImage.h"
+#include "Vulcant/Wrapper/Resource/VulcanImage.h"
 #include "Vulcant/Wrapper/Window.h"
 
 namespace Vulcant::VulcantV

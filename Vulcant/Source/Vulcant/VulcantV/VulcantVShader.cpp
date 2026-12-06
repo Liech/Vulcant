@@ -1,7 +1,7 @@
 ﻿#include "VulcantVShader.h"
 
-#include "Vulcant/Wrapper/ShaderCompiler.h"
-#include "Vulcant/Wrapper/VulcanShader.h"
+#include "Vulcant/Wrapper/Shader/ShaderCompiler.h"
+#include "Vulcant/Wrapper/Shader/VulcanShader.h"
 
 namespace Vulcant::VulcantV
 {

@@ -3,16 +3,16 @@
 #include <stdexcept>
 #include <string_view>
 
-#include "Vulcant/Interface/VulcantBuffer.h"
+#include "Vulcant/Interface/Resource/VulcantBuffer.h"
 #include "Vulcant/Interface/VulcantComputeCommand.h"
 #include "Vulcant/Interface/VulcantDevice.h"
-#include "Vulcant/Interface/VulcantImage.h"
+#include "Vulcant/Interface/Resource/VulcantImage.h"
 #include "Vulcant/Interface/VulcantInput.h"
-#include "Vulcant/Interface/VulcantResource.h"
-#include "Vulcant/Interface/VulcantSet.h"
+#include "Vulcant/Interface/Resource/VulcantResource.h"
+#include "Vulcant/Interface/Resource/VulcantSet.h"
 #include "Vulcant/Interface/VulcantShader.h"
 #include "Vulcant/Interface/VulcantWindow.h"
-#include "Vulcant/Toolkit/DeferredShading.h"
+#include "Vulcant/Toolkit/Renderer/DeferredShading.h"
 #include "Vulcant/Wrapper/Window.h"
 #include "Vulcant/VulcantV/VulcantVDevice.h"
 #include "ShaderLibrary/Example/CubeCaster.h"

@@ -1,13 +1,13 @@
 ﻿#include "VulcantVComputeCommand.h"
 
-#include "Vulcant/Wrapper/VulcanBuffer.h"
+#include "Vulcant/Wrapper/Resource/VulcanBuffer.h"
 #include "Vulcant/Wrapper/VulcanComputeCommand.h"
-#include "Vulcant/Wrapper/VulcanImage.h"
-#include "Vulcant/Wrapper/VulcanSet.h"
-#include "Vulcant/Wrapper/VulcanShader.h"
-#include "Vulcant/VulcantV/VulcantVImage.h"
-#include "Vulcant/VulcantV/VulcantVSet.h"
-#include "Vulcant/VulcantV/VulcantVBuffer.h"
+#include "Vulcant/Wrapper/Resource/VulcanImage.h"
+#include "Vulcant/Wrapper/Resource/VulcanSet.h"
+#include "Vulcant/Wrapper/Shader/VulcanShader.h"
+#include "Vulcant/VulcantV/Resource/VulcantVImage.h"
+#include "Vulcant/VulcantV/Resource/VulcantVSet.h"
+#include "Vulcant/VulcantV/Resource/VulcantVBuffer.h"
 #include "Vulcant/VulcantV/VulcantVShader.h"
 
 namespace Vulcant::VulcantV
@@ -76,7 +76,7 @@ namespace Vulcant::VulcantV
 #include <catch2/catch_test_macros.hpp>
 #include "VulcantVDevice.h"
 #include "VulcantVShader.h"
-#include "VulcantVResource.h"
+#include "Resource/VulcantVResource.h"
 
 TEST_CASE("VulcantVComputeCommand Execution and Compute Pipeline Dispatch", "[VulcantVComputeCommand]")
 {

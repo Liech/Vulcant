@@ -1,9 +1,9 @@
 ﻿#include "VulcanComputeCommand.h"
-#include "Vulcant/Interface/VulcantResourceLayout.h"
-#include "VulcanBuffer.h"
+#include "Vulcant/Interface/Resource/VulcantResourceLayout.h"
+#include "Resource/VulcanBuffer.h"
 #include "VulcanDevice.h"
-#include "VulcanImage.h"
-#include "VulcanSet.h"
+#include "Resource/VulcanImage.h"
+#include "Resource/VulcanSet.h"
 #include "VulcanShader.h"
 #include <cassert>
 #include <godot_cpp/classes/rendering_device.hpp>

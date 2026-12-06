@@ -2,7 +2,7 @@
 
 #include "Vulcant/Wrapper/Graphic/VulcanGraphicCommand.h"
 #include "Vulcant/Wrapper/VulcanDevice.h"
-#include "Vulcant/Wrapper/VulcanImage.h"
+#include "Vulcant/Wrapper/Resource/VulcanImage.h"
 #include "Vulcant/Wrapper/VulcanInstance.h"
 #include "Vulcant/Wrapper/VulcanPool.h"
 #include "Vulcant/Wrapper/Window.h"

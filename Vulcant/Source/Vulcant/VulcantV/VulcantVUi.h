@@ -1,7 +1,7 @@
 ﻿#pragma once
 
 #include "Vulcant/Interface/VulcantUi.h"
-#include "Vulcant/Interface/VulcantImageFormat.h"
+#include "Vulcant/Interface/Resource/VulcantImageFormat.h"
 #include "Vulcant/Wrapper/Helper/VulcanUi.h"
 #include <memory>
 

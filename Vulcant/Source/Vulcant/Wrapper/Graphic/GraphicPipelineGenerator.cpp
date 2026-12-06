@@ -1,9 +1,9 @@
 ﻿#include "GraphicPipelineGenerator.h"
 
-#include "Vulcant/Interface/VulcantRasterizationConfig.h"
-#include "Vulcant/Wrapper/ShaderCompiler.h"
-#include "Vulcant/Wrapper/VulcanImage.h"
-#include "Vulcant/Wrapper/VulcanShader.h"
+#include "Vulcant/Interface/Graphic/VulcantRasterizationConfig.h"
+#include "Vulcant/Wrapper/Shader/ShaderCompiler.h"
+#include "Vulcant/Wrapper/Resource/VulcanImage.h"
+#include "Vulcant/Wrapper/Shader/VulcanShader.h"
 #include <cassert>
 #include <stdexcept>
 

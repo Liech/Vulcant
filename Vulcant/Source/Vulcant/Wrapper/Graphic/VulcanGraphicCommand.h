@@ -3,9 +3,9 @@
 #include "VulcanGraphicPipeline.h"
 #include "Vulcant/Wrapper/Helper/VulcanBarrier.h"
 #include "Vulcant/Wrapper/Helper/VulcanCommand.h"
-#include "Vulcant/Wrapper/VulcanBuffer.h"
-#include "Vulcant/Wrapper/VulcanImage.h"
-#include "Vulcant/Wrapper/VulcanSet.h"
+#include "Vulcant/Wrapper/Resource/VulcanBuffer.h"
+#include "Vulcant/Wrapper/Resource/VulcanImage.h"
+#include "Vulcant/Wrapper/Resource/VulcanSet.h"
 
 #include <glm/glm.hpp>
 #include <memory>

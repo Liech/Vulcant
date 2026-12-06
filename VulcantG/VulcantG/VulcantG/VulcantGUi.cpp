@@ -1,10 +1,10 @@
 ﻿#include "VulcantGUi.h"
 
 #include "VulcantG/Wrapper/VulcanUi.h"
-#include "VulcantG/Wrapper/VulcanGraphicCommand.h"
-#include "VulcantG/Wrapper/VulcanImage.h"
-#include "VulcantG/VulcantG/VulcantGGraphicCommand.h"
-#include "VulcantG/VulcantG/VulcantGImage.h"
+#include "VulcantG/Wrapper/Graphic/VulcanGraphicCommand.h"
+#include "VulcantG/Wrapper/Resource/VulcanImage.h"
+#include "VulcantG/VulcantG/Graphic/VulcantGGraphicCommand.h"
+#include "VulcantG/VulcantG/Resource/VulcantGImage.h"
 #include "VulcantG/VulcantG/VulcantGWindow.h"
 
 namespace Vulcant::VulcantG

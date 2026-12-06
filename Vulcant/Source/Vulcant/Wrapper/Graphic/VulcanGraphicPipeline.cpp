@@ -2,9 +2,9 @@
 
 #include "Vulcant/Wrapper/Graphic/GraphicPipelineGenerator.h"
 #include "Vulcant/Wrapper/VulcanDevice.h"
-#include "Vulcant/Wrapper/VulcanImage.h"
+#include "Vulcant/Wrapper/Resource/VulcanImage.h"
 #include "Vulcant/Wrapper/VulcanInstance.h"
-#include "Vulcant/Wrapper/VulcanShader.h"
+#include "Vulcant/Wrapper/Shader/VulcanShader.h"
 #include <array>
 #include <stdexcept>
 

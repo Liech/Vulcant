@@ -1,8 +1,8 @@
 ﻿#include "VulcanUi.h"
 
 #include "VulcanDevice.h"
-#include "VulcanGraphicCommand.h"
-#include "VulcanImage.h"
+#include "Graphic/VulcanGraphicCommand.h"
+#include "Resource/VulcanImage.h"
 #include "Vulcant/Interface/VulcantInput.h"
 #include "Vulcant/Interface/VulcantInputValue.h"
 #include "VulcantG/VulcantG/VulcantGWindow.h"

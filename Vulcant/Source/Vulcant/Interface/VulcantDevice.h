@@ -1,7 +1,7 @@
 ﻿#pragma once
 
-#include "VulcantImageFormat.h"
-#include "VulcantRasterizationConfig.h"
+#include "Resource/VulcantImageFormat.h"
+#include "Graphic/VulcantRasterizationConfig.h"
 #include <glm/glm.hpp>
 #include <memory>
 #include <string>

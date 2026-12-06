@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include "VulcantG/VulcantG/VulcantGImage.h"
+#include "VulcantG/VulcantG/Resource/VulcantGImage.h"
 #include <godot_cpp/classes/compositor_effect.hpp>
 #include <godot_cpp/classes/render_data.hpp>
 

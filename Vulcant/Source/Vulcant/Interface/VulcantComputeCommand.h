@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include "VulcantResourceLayout.h"
+#include "Resource/VulcantResourceLayout.h"
 #include <glm/glm.hpp>
 
 namespace Vulcant

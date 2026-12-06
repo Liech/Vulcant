@@ -2,10 +2,10 @@
 
 #include "VulcantG/Wrapper/VulcanComputeCommand.h"
 #include "VulcantG/Wrapper/VulcanShader.h"
-#include "VulcantG/Wrapper/VulcanSet.h"
-#include "VulcantG/Wrapper/VulcanImage.h"
-#include "VulcantGImage.h"
-#include "VulcantGSet.h"
+#include "VulcantG/Wrapper/Resource/VulcanSet.h"
+#include "VulcantG/Wrapper/Resource/VulcanImage.h"
+#include "Resource/VulcantGImage.h"
+#include "Resource/VulcantGSet.h"
 #include "VulcantGShader.h"
 
 namespace Vulcant::VulcantG

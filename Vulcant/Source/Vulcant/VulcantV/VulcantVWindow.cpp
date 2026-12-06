@@ -4,7 +4,7 @@
 #include "Vulcant/Wrapper/Window.h"
 #include "Vulcant/Interface/VulcantComputeCommand.h"
 #include "Vulcant/VulcantV/VulcantVDevice.h"
-#include "Vulcant/VulcantV/VulcantVImage.h"
+#include "Vulcant/VulcantV/Resource/VulcantVImage.h"
 #include "Vulcant/VulcantV/VulcantVInput.h"
 
 namespace Vulcant::VulcantV

@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include "VulcantG/VulcantG/VulcantGImage.h"
+#include "VulcantG/VulcantG/Resource/VulcantGImage.h"
 #include "Vulcant/Interface/VulcantInputValue.h"
 #include <functional>
 #include <godot_cpp/classes/node.hpp>

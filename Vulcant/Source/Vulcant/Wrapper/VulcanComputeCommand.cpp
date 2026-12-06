@@ -3,13 +3,13 @@
 #include "Helper/VulcanBarrier.h"
 #include "Helper/VulcanCommand.h"
 #include "Helper/VulcanTransfer.h"
-#include "VulcanBuffer.h"
+#include "Resource/VulcanBuffer.h"
 #include "VulcanDevice.h"
-#include "VulcanImage.h"
+#include "Resource/VulcanImage.h"
 #include "VulcanInstance.h"
 #include "VulcanPool.h"
-#include "VulcanSet.h"
-#include "VulcanShader.h"
+#include "Resource/VulcanSet.h"
+#include "Shader/VulcanShader.h"
 
 namespace Vulcant::Wrapper
 {

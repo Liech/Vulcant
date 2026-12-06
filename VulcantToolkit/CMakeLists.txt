@@ -73,34 +73,49 @@ foreach(SHADER_FILE ${Shader_Files})
 endforeach()
 
 set(Toolkit_Files
-    "Source/Vulcant/Toolkit/ArcCam.h"
-    "Source/Vulcant/Toolkit/ArcCam.cpp"
-    "Source/Vulcant/Toolkit/BlitDepthAwareShader.h"
-    "Source/Vulcant/Toolkit/BlitDepthAwareShader.cpp"
-    "Source/Vulcant/Toolkit/BlitShader.h"
-    "Source/Vulcant/Toolkit/BlitShader.cpp"
-    "Source/Vulcant/Toolkit/Camera.h"
-    "Source/Vulcant/Toolkit/Camera.cpp"
-    "Source/Vulcant/Toolkit/CubeRenderer.h"
-    "Source/Vulcant/Toolkit/CubeRenderer.cpp"
-    "Source/Vulcant/Toolkit/DeferredShading.h"
-    "Source/Vulcant/Toolkit/DeferredShading.cpp"
-    "Source/Vulcant/Toolkit/Freecam.h"
-    "Source/Vulcant/Toolkit/Freecam.cpp"
     "Source/Vulcant/Toolkit/Light.h"
-    "Source/Vulcant/Toolkit/MeshRenderer.h"
-    "Source/Vulcant/Toolkit/MeshRenderer.cpp"
-    "Source/Vulcant/Toolkit/MeshShaderParams.h"
-    "Source/Vulcant/Toolkit/MeshShaderParams.cpp"
     "Source/Vulcant/Toolkit/SceneData.h"
     "Source/Vulcant/Toolkit/SphereData.h"
-    "Source/Vulcant/Toolkit/SphereRenderer.h"
-    "Source/Vulcant/Toolkit/SphereRenderer.cpp"
 )
 source_group("Source" FILES ${Toolkit_Files})
 
+set(Toolkit_Camera_Files
+    "Source/Vulcant/Toolkit/Camera/ArcCam.h"
+    "Source/Vulcant/Toolkit/Camera/ArcCam.cpp"
+    "Source/Vulcant/Toolkit/Camera/Camera.h"
+    "Source/Vulcant/Toolkit/Camera/Camera.cpp"
+    "Source/Vulcant/Toolkit/Camera/Freecam.h"
+    "Source/Vulcant/Toolkit/Camera/Freecam.cpp"
+)
+source_group("Source/Camera" FILES ${Toolkit_Camera_Files})
+
+set(Toolkit_Renderer_Files
+    "Source/Vulcant/Toolkit/Renderer/CubeRenderer.h"
+    "Source/Vulcant/Toolkit/Renderer/CubeRenderer.cpp"
+    "Source/Vulcant/Toolkit/Renderer/DeferredShading.h"
+    "Source/Vulcant/Toolkit/Renderer/DeferredShading.cpp"
+    "Source/Vulcant/Toolkit/Renderer/MeshRenderer.h"
+    "Source/Vulcant/Toolkit/Renderer/MeshRenderer.cpp"
+    "Source/Vulcant/Toolkit/Renderer/SphereRenderer.h"
+    "Source/Vulcant/Toolkit/Renderer/SphereRenderer.cpp"
+)
+source_group("Source/Renderer" FILES ${Toolkit_Renderer_Files})
+
+set(Toolkit_Shader_Files
+    "Source/Vulcant/Toolkit/Shader/BlitDepthAwareShader.h"
+    "Source/Vulcant/Toolkit/Shader/BlitDepthAwareShader.cpp"
+    "Source/Vulcant/Toolkit/Shader/BlitShader.h"
+    "Source/Vulcant/Toolkit/Shader/BlitShader.cpp"
+    "Source/Vulcant/Toolkit/Shader/MeshShaderParams.h"
+    "Source/Vulcant/Toolkit/Shader/MeshShaderParams.cpp"
+)
+source_group("Source/Shader" FILES ${Toolkit_Shader_Files})
+
 set(ALL_FILES
     ${Toolkit_Files}
+    ${Toolkit_Camera_Files}
+    ${Toolkit_Renderer_Files}
+    ${Toolkit_Shader_Files}
     ${Shader_Files}
     ${GENERATED_SHADER_HEADERS}
 )

@@ -1,10 +1,10 @@
 ﻿#include "VulcanNode.h"
 #include <stdexcept>
 
-#include "Vulcant/Interface/VulcantImage.h"
+#include "Vulcant/Interface/Resource/VulcantImage.h"
 #include "VulcantG/VulcantG/VulcantGDevice.h"
 #include "VulcantG/Wrapper/VulcanDevice.h"
-#include "VulcantG/Wrapper/VulcanImage.h"
+#include "VulcantG/Wrapper/Resource/VulcanImage.h"
 #include <godot_cpp/classes/compositor.hpp>
 #include <godot_cpp/classes/environment.hpp>
 #include <godot_cpp/classes/render_scene_buffers_rd.hpp>

@@ -1,7 +1,7 @@
 ﻿#pragma once
 
 #include "Example.h"
-#include "Vulcant/Interface/VulcantSet.h"
+#include "Vulcant/Interface/Resource/VulcantSet.h"
 #include "Vulcant/Interface/VulcantShader.h"
 #include <memory>
 #include <string>

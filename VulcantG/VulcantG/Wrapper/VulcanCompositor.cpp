@@ -1,13 +1,13 @@
 ﻿#include "VulcanCompositor.h"
 #include <stdexcept>
 
-#include "Vulcant/Interface/VulcantImage.h"
+#include "Vulcant/Interface/Resource/VulcantImage.h"
 #include "Vulcant/Interface/VulcantComputeCommand.h"
-#include "Vulcant/Toolkit/BlitShader.h"
+#include "Vulcant/Toolkit/Shader/BlitShader.h"
 #include "VulcantG/VulcantG/VulcantGDevice.h"
-#include "VulcantG/VulcantG/VulcantGResource.h"
+#include "VulcantG/VulcantG/Resource/VulcantGResource.h"
 #include "VulcantG/Wrapper/VulcanDevice.h"
-#include "VulcantG/Wrapper/VulcanImage.h"
+#include "VulcantG/Wrapper/Resource/VulcanImage.h"
 #include <godot_cpp/classes/compositor.hpp>
 #include <godot_cpp/classes/environment.hpp>
 #include <godot_cpp/classes/render_scene_buffers_rd.hpp>

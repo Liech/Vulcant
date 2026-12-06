@@ -20,31 +20,38 @@ find_package(imgui REQUIRED)
 get_target_property(IMGUI_DIR imgui::imgui INTERFACE_INCLUDE_DIRECTORIES)
 
 set(Wrapper_Files
-    "Source/Vulcant/Wrapper/ShaderCompiler.cpp"
-    "Source/Vulcant/Wrapper/ShaderCompiler.h"
     "Source/Vulcant/Wrapper/VulcanInstance.cpp"
     "Source/Vulcant/Wrapper/VulcanInstance.h"
     "Source/Vulcant/Wrapper/VulcanDevice.cpp"
     "Source/Vulcant/Wrapper/VulcanDevice.h"
-    "Source/Vulcant/Wrapper/VulcanBuffer.cpp"
-    "Source/Vulcant/Wrapper/VulcanBuffer.h"
-    "Source/Vulcant/Wrapper/VulcanImage.cpp"
-    "Source/Vulcant/Wrapper/VulcanImage.h"
-    "Source/Vulcant/Wrapper/VulcanShader.cpp"
-    "Source/Vulcant/Wrapper/VulcanShader.h"
     "Source/Vulcant/Wrapper/VulcanPool.cpp"
     "Source/Vulcant/Wrapper/VulcanPool.h"
-    "Source/Vulcant/Wrapper/VulcanSet.cpp"
-    "Source/Vulcant/Wrapper/VulcanSet.h"
     "Source/Vulcant/Wrapper/VulcanComputeCommand.cpp"
     "Source/Vulcant/Wrapper/VulcanComputeCommand.h"
-    "Source/Vulcant/Wrapper/VulcanResource.h"
-    "Source/Vulcant/Wrapper/ShaderBindingDefinition.h"
     "Source/Vulcant/Wrapper/Window.cpp"
     "Source/Vulcant/Wrapper/Window.h"
 )
 source_group("Source/Vulcant/Wrapper" FILES ${Wrapper_Files})
 
+set(WrapperResource_Files
+    "Source/Vulcant/Wrapper/Resource/VulcanBuffer.cpp"
+    "Source/Vulcant/Wrapper/Resource/VulcanBuffer.h"
+    "Source/Vulcant/Wrapper/Resource/VulcanImage.cpp"
+    "Source/Vulcant/Wrapper/Resource/VulcanImage.h"
+    "Source/Vulcant/Wrapper/Resource/VulcanSet.cpp"
+    "Source/Vulcant/Wrapper/Resource/VulcanSet.h"
+    "Source/Vulcant/Wrapper/Resource/VulcanResource.h"
+)
+source_group("Source/Vulcant/Wrapper/Resource" FILES ${WrapperResource_Files})
+
+set(WrapperShader_Files
+    "Source/Vulcant/Wrapper/Shader/ShaderBindingDefinition.h"
+    "Source/Vulcant/Wrapper/Shader/ShaderCompiler.cpp"
+    "Source/Vulcant/Wrapper/Shader/ShaderCompiler.h"
+    "Source/Vulcant/Wrapper/Shader/VulcanShader.cpp"
+    "Source/Vulcant/Wrapper/Shader/VulcanShader.h"
+)
+source_group("Source/Vulcant/Wrapper/Shader" FILES ${WrapperShader_Files})
 
 set(WrapperGraphic_Files
     "Source/Vulcant/Wrapper/Graphic/GraphicPipelineGenerator.cpp"
@@ -72,67 +79,83 @@ source_group("Source/Vulcant/Wrapper/Helper" FILES ${WrapperHelper_Files})
 
 set(Vulcant_Interface
     "Source/Vulcant/Interface/VulcantDevice.h"
-    "Source/Vulcant/Interface/VulcantBuffer.h"
-    "Source/Vulcant/Interface/VulcantBuffer.cpp"
-    "Source/Vulcant/Interface/VulcantImage.h"
-    "Source/Vulcant/Interface/VulcantImage.cpp"
     "Source/Vulcant/Interface/VulcantShader.h"
     "Source/Vulcant/Interface/VulcantShader.cpp"
     "Source/Vulcant/Interface/VulcantComputeCommand.h"
     "Source/Vulcant/Interface/VulcantComputeCommand.cpp"
-    "Source/Vulcant/Interface/VulcantGraphicCommand.h"
-    "Source/Vulcant/Interface/VulcantGraphicCommand.cpp"
-    "Source/Vulcant/Interface/VulcantGraphicPipeline.h"
-    "Source/Vulcant/Interface/VulcantGraphicPipeline.cpp"
-    "Source/Vulcant/Interface/VulcantSet.h"
-    "Source/Vulcant/Interface/VulcantSet.cpp"
-    "Source/Vulcant/Interface/VulcantResource.h"
-    "Source/Vulcant/Interface/VulcantResource.cpp"
-    "Source/Vulcant/Interface/VulcantImageFormat.h"
-    "Source/Vulcant/Interface/VulcantImageUsage.h"
-    "Source/Vulcant/Interface/VulcantResourceLayout.h"
     "Source/Vulcant/Interface/VulcantWindow.h"
     "Source/Vulcant/Interface/VulcantWindow.cpp"
     "Source/Vulcant/Interface/VulcantInputValue.h"
     "Source/Vulcant/Interface/VulcantInput.h"
     "Source/Vulcant/Interface/VulcantInput.cpp"
-    "Source/Vulcant/Interface/VulcantBufferType.h"
-    "Source/Vulcant/Interface/VulcantCullMode.h"
-    "Source/Vulcant/Interface/VulcantFrontFace.h"
-    "Source/Vulcant/Interface/VulcantPolygonMode.h"
-    "Source/Vulcant/Interface/VulcantRasterizationConfig.h"
-    "Source/Vulcant/Interface/VulcantRasterizationConfig.cpp"
     "Source/Vulcant/Interface/VulcantUi.h"
     "Source/Vulcant/Interface/VulcantUi.cpp"
 )
 source_group("Source/Vulcant/Interface" FILES ${Vulcant_Interface})
 
+set(Vulcant_InterfaceResource
+    "Source/Vulcant/Interface/Resource/VulcantBuffer.h"
+    "Source/Vulcant/Interface/Resource/VulcantBuffer.cpp"
+    "Source/Vulcant/Interface/Resource/VulcantBufferType.h"
+    "Source/Vulcant/Interface/Resource/VulcantImage.h"
+    "Source/Vulcant/Interface/Resource/VulcantImage.cpp"
+    "Source/Vulcant/Interface/Resource/VulcantImageFormat.h"
+    "Source/Vulcant/Interface/Resource/VulcantImageUsage.h"
+    "Source/Vulcant/Interface/Resource/VulcantResource.h"
+    "Source/Vulcant/Interface/Resource/VulcantResource.cpp"
+    "Source/Vulcant/Interface/Resource/VulcantResourceLayout.h"
+    "Source/Vulcant/Interface/Resource/VulcantSet.h"
+    "Source/Vulcant/Interface/Resource/VulcantSet.cpp"
+)
+source_group("Source/Vulcant/Interface/Resource" FILES ${Vulcant_InterfaceResource})
+
+set(Vulcant_InterfaceGraphic
+    "Source/Vulcant/Interface/Graphic/VulcantGraphicCommand.h"
+    "Source/Vulcant/Interface/Graphic/VulcantGraphicCommand.cpp"
+    "Source/Vulcant/Interface/Graphic/VulcantGraphicPipeline.h"
+    "Source/Vulcant/Interface/Graphic/VulcantGraphicPipeline.cpp"
+    "Source/Vulcant/Interface/Graphic/VulcantRasterizationConfig.h"
+    "Source/Vulcant/Interface/Graphic/VulcantRasterizationConfig.cpp"
+    "Source/Vulcant/Interface/Graphic/VulcantCullMode.h"
+    "Source/Vulcant/Interface/Graphic/VulcantFrontFace.h"
+    "Source/Vulcant/Interface/Graphic/VulcantPolygonMode.h"
+)
+source_group("Source/Vulcant/Interface/Graphic" FILES ${Vulcant_InterfaceGraphic})
+
 set(VulcantV_Files
     "Source/Vulcant/VulcantV/VulcantVDevice.h"
     "Source/Vulcant/VulcantV/VulcantVDevice.cpp"
-    "Source/Vulcant/VulcantV/VulcantVBuffer.h"
-    "Source/Vulcant/VulcantV/VulcantVBuffer.cpp"
-    "Source/Vulcant/VulcantV/VulcantVImage.h"
-    "Source/Vulcant/VulcantV/VulcantVImage.cpp"
     "Source/Vulcant/VulcantV/VulcantVShader.h"
     "Source/Vulcant/VulcantV/VulcantVShader.cpp"
     "Source/Vulcant/VulcantV/VulcantVComputeCommand.h"
     "Source/Vulcant/VulcantV/VulcantVComputeCommand.cpp"
-    "Source/Vulcant/VulcantV/VulcantVGraphicCommand.h"
-    "Source/Vulcant/VulcantV/VulcantVGraphicCommand.cpp"
-    "Source/Vulcant/VulcantV/VulcantVSet.h"
-    "Source/Vulcant/VulcantV/VulcantVSet.cpp"
-    "Source/Vulcant/VulcantV/VulcantVResource.h"
     "Source/Vulcant/VulcantV/VulcantVWindow.h"
     "Source/Vulcant/VulcantV/VulcantVWindow.cpp"
     "Source/Vulcant/VulcantV/VulcantVInput.h"
     "Source/Vulcant/VulcantV/VulcantVInput.cpp"
-    "Source/Vulcant/VulcantV/VulcantVGraphicPipeline.h"
-    "Source/Vulcant/VulcantV/VulcantVGraphicPipeline.cpp"
     "Source/Vulcant/VulcantV/VulcantVUi.h"
     "Source/Vulcant/VulcantV/VulcantVUi.cpp"
 )
 source_group("Source/Vulcant/VulcantV" FILES ${VulcantV_Files})
+
+set(VulcantVResource_Files
+    "Source/Vulcant/VulcantV/Resource/VulcantVBuffer.h"
+    "Source/Vulcant/VulcantV/Resource/VulcantVBuffer.cpp"
+    "Source/Vulcant/VulcantV/Resource/VulcantVImage.h"
+    "Source/Vulcant/VulcantV/Resource/VulcantVImage.cpp"
+    "Source/Vulcant/VulcantV/Resource/VulcantVSet.h"
+    "Source/Vulcant/VulcantV/Resource/VulcantVSet.cpp"
+    "Source/Vulcant/VulcantV/Resource/VulcantVResource.h"
+)
+source_group("Source/Vulcant/VulcantV/Resource" FILES ${VulcantVResource_Files})
+
+set(VulcantVGraphic_Files
+    "Source/Vulcant/VulcantV/Graphic/VulcantVGraphicCommand.h"
+    "Source/Vulcant/VulcantV/Graphic/VulcantVGraphicCommand.cpp"
+    "Source/Vulcant/VulcantV/Graphic/VulcantVGraphicPipeline.h"
+    "Source/Vulcant/VulcantV/Graphic/VulcantVGraphicPipeline.cpp"
+)
+source_group("Source/Vulcant/VulcantV/Graphic" FILES ${VulcantVGraphic_Files})
 
 set(Source_Files
     "Source/testMain.cpp"
@@ -141,10 +164,16 @@ source_group("Source" FILES ${Source_Files})
 
 set(VULCANT_FILES
     ${Wrapper_Files}
+    ${WrapperResource_Files}
+    ${WrapperShader_Files}
     ${WrapperGraphic_Files}
     ${WrapperHelper_Files}
     ${Vulcant_Interface}
+    ${Vulcant_InterfaceResource}
+    ${Vulcant_InterfaceGraphic}
     ${VulcantV_Files}
+    ${VulcantVResource_Files}
+    ${VulcantVGraphic_Files}
 )
 
 set(ALL_FILES

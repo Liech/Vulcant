@@ -2,10 +2,10 @@
 #include "Helper/glwf2VulcantInputValue.h"
 #include "Vulcant/VulcantV/VulcantVComputeCommand.h"
 #include "Vulcant/VulcantV/VulcantVDevice.h"
-#include "Vulcant/VulcantV/VulcantVImage.h"
+#include "Vulcant/VulcantV/Resource/VulcantVImage.h"
 #include "Vulcant/Wrapper/VulcanComputeCommand.h"
 #include "Vulcant/Wrapper/VulcanDevice.h"
-#include "Vulcant/Wrapper/VulcanImage.h"
+#include "Vulcant/Wrapper/Resource/VulcanImage.h"
 #include "Vulcant/Wrapper/VulcanInstance.h"
 #include "Vulcant/Wrapper/VulcanPool.h"
 

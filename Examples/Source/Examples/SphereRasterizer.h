@@ -43,8 +43,8 @@ struct SphereAnimUniforms
     uint32_t pad2;
 };
 
-#include "Vulcant/Toolkit/CubeRenderer.h"
-#include "Vulcant/Toolkit/SphereRenderer.h"
+#include "Vulcant/Toolkit/Renderer/CubeRenderer.h"
+#include "Vulcant/Toolkit/Renderer/SphereRenderer.h"
 
 struct FrameResources
 {

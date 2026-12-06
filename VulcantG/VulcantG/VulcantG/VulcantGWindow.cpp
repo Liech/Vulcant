@@ -1,6 +1,6 @@
 ﻿#include "VulcantGWindow.h"
 
-#include "VulcantG/VulcantG/VulcantGImage.h"
+#include "VulcantG/VulcantG/Resource/VulcantGImage.h"
 #include "VulcantG/VulcantG/VulcantGInput.h"
 #include "VulcantG/Wrapper/VulcanCompositor.h"
 #include "VulcantG/Wrapper/VulcanNode.h"

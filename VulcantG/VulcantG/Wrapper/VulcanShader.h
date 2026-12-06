@@ -5,8 +5,8 @@
 #include <godot_cpp/variant/char_string.hpp>
 #include <godot_cpp/variant/packed_byte_array.hpp>
 #include <string>
-#include "Vulcant/Wrapper/ShaderBindingDefinition.h"
-#include "Vulcant/Wrapper/ShaderCompiler.h"
+#include "Vulcant/Wrapper/Shader/ShaderBindingDefinition.h"
+#include "Vulcant/Wrapper/Shader/ShaderCompiler.h"
 
 namespace godot
 {
