@@ -4,6 +4,7 @@
 #include "VulcantG/VulcantG/VulcantGInput.h"
 #include "VulcantG/Wrapper/VulcanCompositor.h"
 #include "VulcantG/Wrapper/VulcanNode.h"
+#include <algorithm>
 #include <godot_cpp/classes/input.hpp>
 #include <godot_cpp/classes/node.hpp>
 #include <godot_cpp/classes/window.hpp>

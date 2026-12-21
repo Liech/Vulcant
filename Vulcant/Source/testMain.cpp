@@ -1,6 +1,7 @@
 ﻿#define CATCH_CONFIG_MAIN
 #include <catch2/catch_session.hpp>
 
+#include <cstdlib>
 #include <filesystem>
 
 void enforceWorkingDir(std::string exeDir) {

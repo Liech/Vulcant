@@ -5,6 +5,7 @@
 #include "Vulcant/Wrapper/Graphic/VulcanGraphicCommand.h"
 #include "Vulcant/Wrapper/Resource/VulcanImage.h"
 #include "Vulcant/Wrapper/Window.h"
+#include <stdexcept>
 
 namespace Vulcant::VulcantV
 {

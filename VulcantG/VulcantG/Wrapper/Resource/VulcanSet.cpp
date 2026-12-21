@@ -3,6 +3,7 @@
 #include "../VulcanShader.h"
 #include <godot_cpp/classes/rendering_device.hpp>
 #include <godot_cpp/variant/typed_array.hpp>
+#include <stdexcept>
 
 namespace Vulcant::VulcantG::Wrapper
 {

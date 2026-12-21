@@ -5,6 +5,7 @@
 #include "VulcanResource.h"
 #include "../Shader/VulcanShader.h"
 #include <iostream>
+#include <stdexcept>
 
 namespace Vulcant::Wrapper
 {

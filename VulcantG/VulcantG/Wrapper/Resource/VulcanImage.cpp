@@ -1,4 +1,5 @@
 ﻿#include "VulcanImage.h"
+#include <algorithm>
 #include <cassert>
 #include <godot_cpp/classes/rd_sampler_state.hpp>
 #include <godot_cpp/classes/rd_texture_format.hpp>
@@ -6,6 +7,7 @@
 #include <godot_cpp/classes/texture2drd.hpp>
 #include <iostream>
 #include <lodepng.h>
+#include <stdexcept>
 
 #include "../VulcanDevice.h"
 

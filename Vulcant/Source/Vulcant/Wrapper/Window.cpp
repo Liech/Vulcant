@@ -10,6 +10,7 @@
 #include "Vulcant/Wrapper/VulcanPool.h"
 
 #include <GLFW/glfw3.h>
+#include <algorithm>
 #include <cassert>
 #include <chrono>
 #include <iostream>

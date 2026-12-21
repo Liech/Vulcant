@@ -1,7 +1,9 @@
 ﻿#include "VulcanShader.h"
 
+#include <cstring>
 #include <godot_cpp/classes/rd_shader_source.hpp>
 #include <godot_cpp/classes/rd_shader_spirv.hpp>
+#include <stdexcept>
 
 #include "VulcanDevice.h"
 #include "Vulcant/Wrapper/Shader/ShaderCompiler.h"

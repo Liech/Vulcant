@@ -1,5 +1,7 @@
 ﻿#include "VulcanBuffer.h"
+#include <cstring>
 #include <godot_cpp/classes/rendering_device.hpp>
+#include <stdexcept>
 
 #include "../VulcanDevice.h"
 #include "VulcanResource.h"

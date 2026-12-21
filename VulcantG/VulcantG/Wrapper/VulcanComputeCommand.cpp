@@ -6,6 +6,7 @@
 #include "Resource/VulcanSet.h"
 #include "VulcanShader.h"
 #include <cassert>
+#include <cstring>
 #include <godot_cpp/classes/rendering_device.hpp>
 #include <iostream>
 
