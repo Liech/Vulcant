@@ -1,5 +1,6 @@
 ﻿#include "VulcantVUi.h"
 #include "Graphic/VulcantVGraphicCommand.h"
+#include "Vulcant/Wrapper/Helper/VulcanUi.h"
 #include "Resource/VulcantVImage.h"
 #include "VulcantVWindow.h"
 #include "Vulcant/Wrapper/Graphic/VulcanGraphicCommand.h"

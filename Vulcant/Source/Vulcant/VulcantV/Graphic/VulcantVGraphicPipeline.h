@@ -4,11 +4,11 @@
 #include <vector>
 #include "Vulcant/Interface/Graphic/VulcantGraphicPipeline.h"
 #include "Vulcant/Interface/Graphic/VulcantRasterizationConfig.h"
-#include "Vulcant/Wrapper/Graphic/VulcanGraphicPipeline.h"
 
 namespace Vulcant::Wrapper
 {
     class VulcanDevice;
+    class VulcanGraphicPipeline;
     class VulcanShader;
     class VulcanImage;
 }

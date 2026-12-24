@@ -3,7 +3,11 @@
 #include "Camera.h"
 #include "../SceneData.h"
 #include "Vulcant/Interface/VulcantInputValue.h"
-#include "Vulcant/Interface/VulcantWindow.h"
+
+namespace Vulcant
+{
+    class VulcantWindow;
+}
 
 namespace Vulcant::Toolkit
 {

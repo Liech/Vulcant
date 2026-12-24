@@ -1,6 +1,7 @@
 ﻿#include "Freecam.h"
 
 #include "Vulcant/Interface/VulcantInput.h"
+#include "Vulcant/Interface/VulcantWindow.h"
 
 #include <algorithm>
 #include <cmath>

@@ -2,8 +2,12 @@
 
 #include "Vulcant/Interface/VulcantUi.h"
 #include "Vulcant/Interface/Resource/VulcantImageFormat.h"
-#include "Vulcant/Wrapper/Helper/VulcanUi.h"
 #include <memory>
+
+namespace Vulcant::Wrapper
+{
+    class VulcanUi;
+}
 
 namespace Vulcant::VulcantV
 {

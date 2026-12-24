@@ -1,11 +1,6 @@
 ﻿#pragma once
 
-#include "VulcanGraphicPipeline.h"
-#include "Vulcant/Wrapper/Helper/VulcanBarrier.h"
 #include "Vulcant/Wrapper/Helper/VulcanCommand.h"
-#include "Vulcant/Wrapper/Resource/VulcanBuffer.h"
-#include "Vulcant/Wrapper/Resource/VulcanImage.h"
-#include "Vulcant/Wrapper/Resource/VulcanSet.h"
 
 #include <glm/glm.hpp>
 #include <memory>
@@ -13,6 +8,14 @@
 
 namespace Vulcant::Wrapper
 {
+    class VulcanBarrier;
+    class VulcanBuffer;
+    class VulcanDevice;
+    class VulcanGraphicPipeline;
+    class VulcanImage;
+    class VulcanPool;
+    class VulcanSet;
+
     class VulcanGraphicCommand
     {
       public:
