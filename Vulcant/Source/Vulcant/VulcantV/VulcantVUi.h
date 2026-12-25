@@ -6,7 +6,10 @@
 
 namespace Vulcant::Wrapper
 {
+    class VulcanDevice;
+    class VulcanPool;
     class VulcanUi;
+    class Window;
 }
 
 namespace Vulcant::VulcantV

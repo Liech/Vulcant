@@ -1,5 +1,6 @@
 ﻿#pragma once
 
+#include "Vulcant/Interface/Resource/VulcantResourceLayout.h"
 #include "Vulcant/Wrapper/Helper/VulcanCommand.h"
 
 #include <glm/glm.hpp>

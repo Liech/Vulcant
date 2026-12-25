@@ -31,6 +31,6 @@ namespace Vulcant::VulcantV
         virtual std::vector<uint8_t>             readPixelsRgba8() override;
         virtual void                             uploadPixelsRgba8(const std::vector<uint8_t>& rgbaPixels) override;
 
-        std::unique_ptr<Wrapper::VulcanImage> img = nullptr;
+        std::unique_ptr<Wrapper::VulcanImage> img;
     };
 }

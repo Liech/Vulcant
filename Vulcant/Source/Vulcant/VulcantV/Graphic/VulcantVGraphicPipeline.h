@@ -27,6 +27,6 @@ namespace Vulcant::VulcantV
 
         virtual ~VulcantVGraphicPipeline();
 
-        std::unique_ptr<Vulcant::Wrapper::VulcanGraphicPipeline> pipe = nullptr;
+        std::unique_ptr<Vulcant::Wrapper::VulcanGraphicPipeline> pipe;
     };
 }

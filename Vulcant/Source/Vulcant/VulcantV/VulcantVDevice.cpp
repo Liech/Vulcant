@@ -1,6 +1,8 @@
 ﻿#include "VulcantVDevice.h"
 
 #include "Vulcant/Wrapper/Shader/ShaderCompiler.h"
+#include "Vulcant/Wrapper/Graphic/VulcanGraphicPipeline.h"
+#include "Vulcant/Wrapper/Resource/VulcanImage.h"
 #include "Vulcant/Wrapper/Resource/VulcanBuffer.h"
 #include "Vulcant/Wrapper/VulcanDevice.h"
 #include "Vulcant/Wrapper/VulcanInstance.h"

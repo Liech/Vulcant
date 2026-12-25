@@ -1,5 +1,9 @@
 ﻿#include "VulcanGraphicCommand.h"
 #include "Vulcant/Wrapper/VulcanDevice.h"
+#include "Vulcant/Wrapper/Graphic/VulcanGraphicPipeline.h"
+#include "Vulcant/Wrapper/Helper/VulcanBarrier.h"
+#include "Vulcant/Wrapper/Resource/VulcanBuffer.h"
+#include "Vulcant/Wrapper/Resource/VulcanSet.h"
 #include "Vulcant/Wrapper/VulcanInstance.h"
 #include "Vulcant/Wrapper/VulcanPool.h"
 #include <array>

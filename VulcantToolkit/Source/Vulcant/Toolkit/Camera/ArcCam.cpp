@@ -1,4 +1,5 @@
 ﻿#include "ArcCam.h"
+#include "Vulcant/Interface/VulcantWindow.h"
 
 #include "Vulcant/Interface/VulcantInput.h"
 

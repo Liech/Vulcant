@@ -47,13 +47,16 @@ RUN git clone https://github.com/microsoft/vcpkg.git "${VCPKG_ROOT}" \
 WORKDIR /src/Vulcant
 COPY . .
 
-RUN cmake -B build -G Ninja \
+RUN --mount=type=cache,target=/root/.cache/vcpkg/archives \
+    --mount=type=cache,target=/opt/vcpkg/downloads \
+    cmake -B build -G Ninja \
     -DCMAKE_BUILD_TYPE=Release \
     -DCMAKE_TOOLCHAIN_FILE="${VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake" \
+    -DCMAKE_CXX_SCAN_FOR_MODULES=OFF \
     -DBUILD_TESTS=ON \
     -DBUILD_TOOLKIT=ON \
     -DBUILD_EXAMPLES=ON \
     -DBUILD_GODOT_BINDINGS=OFF \
     && cmake --build build --parallel "$(nproc)"
 
-CMD ["./build/Vulcant/VulcantTest"]
+CMD ["bash", "-c", "VK_DRIVER_FILES=/usr/share/vulkan/icd.d/lvp_icd.json VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.json ./build/Vulcant/VulcantTest"]

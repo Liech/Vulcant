@@ -1,6 +1,7 @@
 ﻿#include "VulcantVGraphicCommand.h"
 
 #include "Vulcant/VulcantV/Resource/VulcantVBuffer.h"
+#include "Vulcant/Wrapper/Graphic/VulcanGraphicPipeline.h"
 #include "Vulcant/VulcantV/Graphic/VulcantVGraphicPipeline.h"
 #include "Vulcant/VulcantV/Resource/VulcantVImage.h"
 #include "Vulcant/VulcantV/Resource/VulcantVSet.h"

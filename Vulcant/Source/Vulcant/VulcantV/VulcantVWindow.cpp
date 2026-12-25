@@ -1,6 +1,7 @@
 ﻿#include "VulcantVWindow.h"
 
 #include "Vulcant/Wrapper/VulcanDevice.h"
+#include "Vulcant/Wrapper/Resource/VulcanImage.h"
 #include "Vulcant/Wrapper/Window.h"
 #include "Vulcant/Interface/VulcantComputeCommand.h"
 #include "Vulcant/VulcantV/VulcantVDevice.h"
