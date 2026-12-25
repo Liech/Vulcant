@@ -8,6 +8,15 @@
     "catch2",
 	"lodepng",
 	"vulkan",
+	{
+      "name": "vulkan-loader",
+      "features": [
+        "xcb",
+        "xlib",
+        "wayland"
+      ],
+      "platform": "linux"
+    },
 	"vulkan-validationlayers",
 	"shaderc",
 	"spirv-reflect",
