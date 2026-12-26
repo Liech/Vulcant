@@ -7,6 +7,8 @@ on:
 jobs:
   build-and-test:
     runs-on: debian
+    env:
+      VCPKG_MAX_CONCURRENCY: "1"
     steps:
       - name: Code auschecken
         run: |
@@ -20,13 +22,29 @@ jobs:
           cmake -B build -G Ninja \
             -DCMAKE_BUILD_TYPE=Release \
             -DCMAKE_TOOLCHAIN_FILE="${VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake" \
+            -DCMAKE_CXX_SCAN_FOR_MODULES=OFF \
             -DBUILD_TESTS=ON \
             -DBUILD_TOOLKIT=ON \
             -DBUILD_EXAMPLES=ON \
             -DBUILD_GODOT_BINDINGS=ON
 
       - name: Projekt kompilieren
-        run: cmake --build build --parallel $(nproc)
+        run: cmake --build build --parallel 1
 
       - name: Tests ausführen
-        run: ./build/Vulcant/VulcantTest
+        run: |
+          if [ -z "${VK_DRIVER_FILES}" ] && [ -z "${VK_ICD_FILENAMES}" ]; then
+            for icd in \
+              /usr/share/vulkan/icd.d/lvp_icd.json \
+              /opt/google/chrome/vk_swiftshader_icd.json \
+              /usr/share/vulkan/icd.d/lvp_icd.x86_64.json \
+              /usr/share/vulkan/icd.d/lvp_icd.i686.json \
+              /etc/vulkan/icd.d/lvp_icd.x86_64.json; do
+              if [ -f "$icd" ]; then
+                export VK_DRIVER_FILES="$icd"
+                export VK_ICD_FILENAMES="$icd"
+                break
+              fi
+            done
+          fi
+          ./build/Vulcant/VulcantTest
