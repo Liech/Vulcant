@@ -245,7 +245,7 @@ install(TARGETS Vulcant EXPORT VulcantTargets
     RUNTIME DESTINATION bin
 )
 install(DIRECTORY Source/ DESTINATION include FILES_MATCHING PATTERN "*.h")
-install(EXPORT VulcantTargets FILE VulcantTargets.cmake NAMESPACE Vulcant:: DESTINATION share/vulcant)
+install(EXPORT VulcantTargets FILE VulcantTargets.cmake NAMESPACE Vulcant:: DESTINATION share/Vulcant)
 
 file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/VulcantConfig.cmake"
 "include(CMakeFindDependencyMacro)\n"
@@ -266,4 +266,4 @@ file(WRITE "${CMAKE_CURRENT_BINARY_DIR}/VulcantConfig.cmake"
 "    endif()\n"
 "endif()\n"
 )
-install(FILES "${CMAKE_CURRENT_BINARY_DIR}/VulcantConfig.cmake" DESTINATION share/vulcant)
+install(FILES "${CMAKE_CURRENT_BINARY_DIR}/VulcantConfig.cmake" DESTINATION share/Vulcant)

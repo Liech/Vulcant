@@ -142,4 +142,4 @@ install(TARGETS VulcantToolkit EXPORT VulcantToolkitTargets
     RUNTIME DESTINATION bin
 )
 install(DIRECTORY Source/ DESTINATION include FILES_MATCHING PATTERN "*.h")
-install(EXPORT VulcantToolkitTargets FILE VulcantToolkitTargets.cmake NAMESPACE Vulcant:: DESTINATION share/vulcant)
+install(EXPORT VulcantToolkitTargets FILE VulcantToolkitTargets.cmake NAMESPACE Vulcant:: DESTINATION share/Vulcant)
