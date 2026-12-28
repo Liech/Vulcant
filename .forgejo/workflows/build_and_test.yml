@@ -25,8 +25,7 @@ jobs:
             -DCMAKE_CXX_SCAN_FOR_MODULES=OFF \
             -DBUILD_TESTS=ON \
             -DBUILD_TOOLKIT=ON \
-            -DBUILD_EXAMPLES=ON \
-            -DBUILD_GODOT_BINDINGS=ON
+            -DBUILD_EXAMPLES=ON
 
       - name: Projekt kompilieren
         run: cmake --build build --parallel 1
