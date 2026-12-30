@@ -29,10 +29,12 @@ namespace Vulcant::Wrapper
         std::vector<uint8_t>  readPixelsRgba8();
         void                  uploadPixelsRgba8(const std::vector<uint8_t>& rgbaPixels);
 
-        uint32_t getWidth() const;
-        uint32_t getHeight() const;
-        void     setUsage(const Vulcant::VulcantImageUsage& usage);
-        bool     isDepth() const;
+        uint32_t      getWidth() const;
+        uint32_t      getHeight() const;
+        void          setUsage(const Vulcant::VulcantImageUsage& usage);
+        bool          isDepth() const;
+        VkImageLayout getCurrentLayout() const;
+        void          setCurrentLayout(VkImageLayout layout);
 
         VulcanResource asResource() const;
 

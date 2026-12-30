@@ -232,5 +232,6 @@ namespace Vulcant::Wrapper
         vkCmdBeginRenderPass(cmdBuffer, &renderPassInfo, VK_SUBPASS_CONTENTS_INLINE);
         ImGui_ImplVulkan_RenderDrawData(draw_data, cmdBuffer);
         vkCmdEndRenderPass(cmdBuffer);
+        targetImage.setCurrentLayout(VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL);
     }
 }

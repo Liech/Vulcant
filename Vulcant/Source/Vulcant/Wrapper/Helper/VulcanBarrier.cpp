@@ -178,6 +178,7 @@ namespace Vulcant::Wrapper
         }
 
         vkCmdPipelineBarrier(cmd.getCommandBuffer(), srcStage, dstStage, 0, 0, nullptr, 0, nullptr, 1, &barrier);
+        inputImg.setCurrentLayout(VulcanBarrier::mapLayout(new_layout));
     }
 
     VkImageLayout VulcanBarrier::mapLayout(VulcantResourceLayout layout)

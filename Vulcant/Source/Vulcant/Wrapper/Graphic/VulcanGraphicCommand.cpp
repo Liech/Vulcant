@@ -173,6 +173,7 @@ namespace Vulcant::Wrapper
     {
         assert(currentStatus == status::inRenderPass);
         vkCmdEndRenderPass(cmd->getCommandBuffer());
+        currentPipeline->markRenderPassFinished();
         currentPipeline = nullptr;
         currentStatus   = status::filled;
     }

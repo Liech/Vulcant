@@ -47,6 +47,16 @@ namespace Vulcant::Wrapper
         return height;
     }
 
+    VkImageLayout VulcanImage::getCurrentLayout() const
+    {
+        return currentLayout;
+    }
+
+    void VulcanImage::setCurrentLayout(VkImageLayout layout)
+    {
+        currentLayout = layout;
+    }
+
     void VulcanImage::setUsage(const Vulcant::VulcantImageUsage& inputUsage)
     {
         usage = inputUsage;
@@ -372,7 +382,7 @@ namespace Vulcant::Wrapper
               transition(image,
                          restoreLayout,
                          VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
-                         VK_ACCESS_SHADER_WRITE_BIT | VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT | VK_ACCESS_SHADER_READ_BIT,
+                         VK_ACCESS_SHADER_WRITE_BIT | VK_ACCESS_COLOR_ATTACHMENT_WRITE_BIT | VK_ACCESS_SHADER_READ_BIT | VK_ACCESS_TRANSFER_WRITE_BIT,
                          VK_ACCESS_TRANSFER_READ_BIT,
                          VK_PIPELINE_STAGE_ALL_COMMANDS_BIT,
                          VK_PIPELINE_STAGE_TRANSFER_BIT);
@@ -399,13 +409,16 @@ namespace Vulcant::Wrapper
               region.imageExtent       = { width, height, 1 };
               vkCmdCopyImageToBuffer(cmd, dstImage, VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL, stagingBuffer, 1, &region);
 
-              transition(image,
-                         VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
-                         restoreLayout,
-                         VK_ACCESS_TRANSFER_READ_BIT,
-                         VK_ACCESS_SHADER_WRITE_BIT | VK_ACCESS_SHADER_READ_BIT,
-                         VK_PIPELINE_STAGE_TRANSFER_BIT,
-                         VK_PIPELINE_STAGE_ALL_COMMANDS_BIT);
+              if (restoreLayout != VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL)
+              {
+                  transition(image,
+                             VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL,
+                             restoreLayout,
+                             VK_ACCESS_TRANSFER_READ_BIT,
+                             VK_ACCESS_SHADER_WRITE_BIT | VK_ACCESS_SHADER_READ_BIT,
+                             VK_PIPELINE_STAGE_TRANSFER_BIT,
+                             VK_PIPELINE_STAGE_ALL_COMMANDS_BIT);
+              }
           });
 
         std::vector<uint8_t> pixels(static_cast<size_t>(imageSize));

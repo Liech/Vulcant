@@ -28,6 +28,7 @@ namespace Vulcant::Wrapper
         VkRenderPass     getRenderPass();
         VkFramebuffer    getFramebuffer();
         glm::uvec2       getExtent() const;
+        void             markRenderPassFinished();
 
         const std::vector<VkClearValue>& getClearValues() const;
 
@@ -39,6 +40,8 @@ namespace Vulcant::Wrapper
 
         VulcanDevice& device;
 
+        std::vector<VulcanImage*> colorImages;
+        VulcanImage*              depthImage  = nullptr;
         VkPipeline                pipeline    = VK_NULL_HANDLE;
         VkPipelineLayout          layout      = VK_NULL_HANDLE;
         VkRenderPass              renderPass  = VK_NULL_HANDLE;

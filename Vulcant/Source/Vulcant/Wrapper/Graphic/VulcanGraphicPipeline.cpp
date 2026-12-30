@@ -17,6 +17,8 @@ namespace Vulcant::Wrapper
                                                  VulcanImage*                      stencil,
                                                  const VulcantRasterizationConfig& rasterConfig)
       : device(deviceInput)
+      , colorImages(color)
+      , depthImage(depth)
     {
         createClearValues(color, depth, stencil);
         createRenderPass(color, depth, stencil, rasterConfig);
@@ -63,6 +65,21 @@ namespace Vulcant::Wrapper
     glm::uvec2 VulcanGraphicPipeline::getExtent() const
     {
         return extent;
+    }
+
+    void VulcanGraphicPipeline::markRenderPassFinished()
+    {
+        for (VulcanImage* img : colorImages)
+        {
+            if (img)
+            {
+                img->setCurrentLayout(VK_IMAGE_LAYOUT_TRANSFER_SRC_OPTIMAL);
+            }
+        }
+        if (depthImage)
+        {
+            depthImage->setCurrentLayout(VK_IMAGE_LAYOUT_DEPTH_STENCIL_ATTACHMENT_OPTIMAL);
+        }
     }
 
     const std::vector<VkClearValue>& VulcanGraphicPipeline::getClearValues() const
